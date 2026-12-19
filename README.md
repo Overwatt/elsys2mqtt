@@ -74,6 +74,32 @@ MQTT_HOST=192.168.1.10 MODEM_HOST=192.168.10.254 python elsys2mqtt.py
 MODEM_HOST=192.168.10.254 python elsys2mqtt.py --dry-run
 ```
 
+## Deploy in Portainer (prebuilt GHCR image)
+
+Every push to `main` builds a multi-arch image (amd64 + arm64) and publishes it
+to `ghcr.io/overwatt/elsys2mqtt:latest` via GitHub Actions. Portainer just pulls it.
+
+**One-time:** after the first successful Actions run, make the package public so
+Portainer can pull without credentials — GitHub → your profile → **Packages** →
+`elsys2mqtt` → **Package settings** → **Change visibility** → **Public**.
+(Or, to keep it private, add a GHCR registry with a PAT in Portainer → Registries.)
+
+**In Portainer:**
+
+1. **Stacks → Add stack → Web editor**, name it `elsys2mqtt`.
+2. Paste the contents of [`portainer-stack.yml`](portainer-stack.yml).
+3. Under **Environment variables**, add at least `MQTT_HOST` (and
+   `MQTT_USERNAME` / `MQTT_PASSWORD` if your broker needs them). Everything else
+   has sensible defaults.
+4. **Deploy the stack.**
+
+> The stack host must reach **both** the MQTT broker **and** the modem
+> (`192.168.10.254`). If it doesn't route to the modem's subnet, add
+> `network_mode: host` to the service in the stack.
+
+**Updating:** push a change → Actions rebuilds `:latest` → in Portainer, open the
+stack and **Pull and redeploy** (or enable image polling / a webhook).
+
 ## Home Assistant
 
 With the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/)

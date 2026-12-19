@@ -1,0 +1,24 @@
+# Portainer stack for elsys2mqtt (pulls the prebuilt GHCR image).
+#
+# In Portainer: Stacks -> Add stack -> Web editor, paste this, then set the
+# values below under "Environment variables" (at minimum MQTT_HOST).
+#
+# The stack host must be able to reach BOTH the MQTT broker and the modem IP
+# (MODEM_HOST, default 192.168.10.254). If the host doesn't route to the modem's
+# subnet, add `network_mode: host` to the service.
+services:
+  elsys2mqtt:
+    image: ghcr.io/overwatt/elsys2mqtt:latest
+    container_name: elsys2mqtt
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: "${MQTT_HOST}"
+      MQTT_PORT: "${MQTT_PORT:-1883}"
+      MQTT_USERNAME: "${MQTT_USERNAME:-}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:-}"
+      MQTT_CLIENT_ID: "${MQTT_CLIENT_ID:-elsys2mqtt}"
+      MODEM_HOST: "${MODEM_HOST:-192.168.10.254}"
+      POLL_INTERVAL: "${POLL_INTERVAL:-30}"
+      DISCOVERY_PREFIX: "${DISCOVERY_PREFIX:-homeassistant}"
+      BASE_TOPIC: "${BASE_TOPIC:-elsys2mqtt}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
