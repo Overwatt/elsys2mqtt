@@ -122,3 +122,7 @@ homeassistant/<component>/elsys_<serial>/<key>/config  # retained discovery
   needed and nothing sensitive is sent to it. The service only issues GETs.
 - Data counters are reported as `total_increasing`; HA handles the reset when you
   hit **RESET** in the modem UI or the modem reboots.
+
+## License
+
+[MIT](LICENSE) © 2026 Andrew Rankin
