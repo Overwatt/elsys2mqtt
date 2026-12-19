@@ -1,0 +1,12 @@
+services:
+  elsys2mqtt:
+    build: .
+    image: elsys2mqtt
+    container_name: elsys2mqtt
+    restart: unless-stopped
+    env_file: .env
+    # The container must be able to reach BOTH the MQTT broker and the modem's
+    # management IP (default 192.168.10.254). If your Docker host already has a
+    # route to the modem's subnet, the default bridge network is fine. If not,
+    # uncomment host networking:
+    # network_mode: host
